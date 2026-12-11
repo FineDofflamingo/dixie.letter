@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>წერილი</title>
+<meta name="claude:search" content="A quiet, elegant winter letter page in Georgian. Fine snow drifts over a dark night sky; a pale envelope with an icy wax seal opens on tap to reveal a handwritten-style letter. Like a digital love letter or an envelope e-card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, grown-up, a little teasing — a letter, not a party
+   IDEA: an envelope left on a frosted windowsill at night
+   PICTURE: pale envelope with an ice-blue wax seal that opens into the letter
+   COLOUR and TYPE: near-black night, frost white, ice blue seal, silver lines; Noto Serif Georgian light
+   LAYOUT: one centred column; line of text, envelope, then the letter */
+:root{color-scheme:dark;--bg:#060a12;--ink:#eef2f7;--soft:#9aa7b8;--ice:#bcd3ea;--seal:#4f7aa6;--paper:#f4f6f9;--pink:#1d2633}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:radial-gradient(90% 60% at 50% -10%,#16263c 0%,transparent 70%),var(--bg);color:var(--ink);font:300 18px/1.7 "Noto Serif Georgian",Georgia,serif;overflow-x:clip;min-height:100svh}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:clamp(48px,12vh,110px) 24px 64px;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+
+<style>
+.intro{font-size:clamp(21px,5.4vw,26px);line-height:1.55;font-weight:300;letter-spacing:.005em;max-width:24ch;margin:0;color:var(--ink);opacity:0;animation:rise 1.6s ease .3s forwards;text-wrap:balance}
+.intro em{font-style:normal;color:var(--ice);font-weight:400}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade{transition:opacity .8s,transform .8s}
+.away{opacity:0;transform:translateY(-8px);pointer-events:none}
+</style>
+<p class="intro fade" id="intro"><em>ჩემო ყინულის დედოფალო,</em><br>ჯერ მალეა, მარა საახალწლო საჩუქარს წერილიც უნდა... ოღონდ არ დაიქრინჯო</p>
+
+<style>
+.env{width:min(300px,76vw);margin-top:clamp(36px,7vh,64px);cursor:pointer;border:0;background:none;padding:0;opacity:0;animation:rise 1.6s ease 1.1s forwards;-webkit-tap-highlight-color:transparent}
+.env:focus-visible{outline:1px solid var(--ice);outline-offset:10px;border-radius:6px}
+.env svg{width:100%;height:auto;overflow:visible;display:block}
+.flap{transform-origin:150px 20px;transform-box:view-box;transition:transform .7s cubic-bezier(.5,0,.3,1)}
+.opened .flap{transform:scaleY(-1)}
+.seal{transition:opacity .4s}
+.opened .seal{opacity:0}
+.pulse{animation:pulse 2.8s ease-in-out infinite;transform-origin:150px 104px;transform-box:view-box}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.env.gone-env{transition:opacity .7s,transform .8s;opacity:0!important;transform:translateY(24px);pointer-events:none}
+</style>
+<button class="env" id="env" type="button" aria-label="გახსენი წერილი">
+<svg viewBox="0 0 300 200">
+  <ellipse cx="150" cy="194" rx="120" ry="6" fill="#000" opacity=".5"/>
+  <rect x="10" y="20" width="280" height="170" rx="4" fill="#dfe6ee"/>
+  <path d="M10 190 L150 92 L290 190 Z" fill="#e9eef4"/>
+  <path d="M10 20 L10 190 L130 104 Z" fill="#d3dce6"/>
+  <path d="M290 20 L290 190 L170 104 Z" fill="#d3dce6"/>
+  <g class="flap"><path d="M10 20 L150 112 L290 20 Z" fill="#f1f4f8" stroke="#c9d3de" stroke-width=".8"/></g>
+  <g class="seal"><g class="pulse">
+    <circle cx="150" cy="104" r="19" fill="var(--seal)"/>
+    <circle cx="150" cy="104" r="14.5" fill="none" stroke="#86a8cb" stroke-width=".8"/>
+    <g stroke="#dbe8f5" stroke-width="1.3" stroke-linecap="round">
+      <path d="M150 95v18M142.2 99.5l15.6 9M142.2 108.5l15.6-9"/>
+    </g>
+  </g></g>
+</svg>
+</button>
+
+<style>
+.letter{position:relative;width:100%;margin-top:8px;background:var(--paper);color:var(--pink);border-radius:3px;padding:clamp(30px,7vw,46px) clamp(24px,6vw,40px);text-align:start;box-shadow:0 30px 70px rgba(0,0,0,.6);opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.9,.3,1)}
+.letter.show{opacity:1;transform:none}
+.letter::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--ice),transparent)}
+.msg{white-space:pre-wrap;margin:0;font-size:18px;line-height:1.8;font-weight:400}
+.sig{margin-top:28px;text-align:end;font-weight:600;color:var(--seal)}
+.hidden{display:none}
+</style>
+<article class="letter hidden" id="letter" aria-live="polite">
+  <p class="msg" id="msg"></p>
+  <div class="sig" id="sig"></div>
+</article>
+
+</main>
+
+<script>
+{
+/* ====== EDIT HERE: the letter ====== */
+const MESSAGE = "აქ იქნება შენი წერილი.";
+const SIGNATURE = "";
+/* =================================== */
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('msg').textContent = MESSAGE;
+$('sig').textContent = SIGNATURE;
+if (!SIGNATURE) $('sig').classList.add('hidden');
+
+// fine snow
+const cv = $('snow'), cx = cv.getContext('2d');
+let W, H, dpr = Math.min(devicePixelRatio || 1, 2), flakes = [];
+const size = () => { W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; };
+size(); addEventListener('resize', size);
+for (let i = 0; i < 90; i++) flakes.push({ x: Math.random() * 1e4, y: Math.random() * 1e4, r: (Math.random() * 1.4 + .4) * dpr, vy: (Math.random() * .35 + .15) * dpr, ph: Math.random() * 6, a: Math.random() * .5 + .25 });
+const tick = (t) => {
+  cx.clearRect(0, 0, W, H);
+  for (const f of flakes) {
+    f.y = (f.y + f.vy) % (H + 20);
+    const x = (f.x % W) + Math.sin(t / 2600 + f.ph) * 12 * dpr;
+    cx.beginPath(); cx.arc(x, f.y, f.r, 0, 7);
+    cx.fillStyle = `rgba(220,232,245,${f.a})`; cx.fill();
+  }
+  requestAnimationFrame(tick);
+};
+if (!reduce) requestAnimationFrame(tick);
+
+// open
+let opened = false;
+$('env').addEventListener('click', () => {
+  if (opened) return; opened = true;
+  const env = $('env');
+  env.classList.add('opened');
+  setTimeout(() => { env.classList.add('gone-env'); $('intro').classList.add('away'); }, reduce ? 0 : 700);
+  setTimeout(() => {
+    env.classList.add('hidden'); $('intro').classList.add('hidden');
+    const l = $('letter'); l.classList.remove('hidden');
+    requestAnimationFrame(() => requestAnimationFrame(() => l.classList.add('show')));
+  }, reduce ? 0 : 1500);
+});
+}
+</script>
+</body>
+</html>
